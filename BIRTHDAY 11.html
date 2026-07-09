@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ms. Sidra</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #5b1020;
+      --wine: #751a2d;
+      --berry: #a63a50;
+      --blush: #f4bec8;
+      --rose: #f8dce1;
+      --paper: #fff8ee;
+      --cream: #fffdf8;
+      --gold: #d8b363;
+      --ink: #2c1a1d;
+      --soft: #765b5e;
+      --shadow: rgba(49, 8, 20, .22);
+      --smooth: cubic-bezier(.2, .9, .22, 1);
+      --bounce: cubic-bezier(.2, 1.18, .25, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: Nunito, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(248, 220, 225, .9), transparent 18rem),
+        radial-gradient(circle at 85% 16%, rgba(216, 179, 99, .24), transparent 20rem),
+        linear-gradient(135deg, #fff7f5 0%, #fff1ea 42%, #f5cdd5 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        linear-gradient(120deg, rgba(91, 16, 32, .08), transparent 34%),
+        radial-gradient(circle at 50% 100%, rgba(91, 16, 32, .14), transparent 28rem);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .3;
+      background-image:
+        radial-gradient(circle, rgba(117, 26, 45, .18) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(216, 179, 99, .18) 0 1px, transparent 1.5px);
+      background-size: 34px 34px, 52px 52px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 28% 20%, rgba(248, 220, 225, .24), transparent 14rem),
+        linear-gradient(145deg, #3d0714, var(--burgundy) 48%, #7c1d32);
+      transition: opacity .7s var(--smooth), visibility .7s var(--smooth), transform .7s var(--smooth);
+    }
+
+    .welcome.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-16px) scale(1.02);
+    }
+
+    .welcome-card {
+      width: min(560px, 100%);
+      text-align: center;
+      position: relative;
+    }
+
+    .welcome-card::before,
+    .welcome-card::after,
+    .sparkle {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      opacity: .8;
+      box-shadow: 0 0 20px rgba(216, 179, 99, .7);
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .welcome-card::before { left: 8%; top: 10%; }
+    .welcome-card::after { right: 10%; bottom: 18%; animation-delay: -.7s; }
+    .sparkle { right: 19%; top: 2%; animation-delay: -.3s; }
+
+    @keyframes twinkle {
+      to { transform: rotate(45deg) scale(1.45); opacity: .38; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 248, 238, .32);
+      border-radius: 999px;
+      background: rgba(255, 248, 238, .1);
+      color: rgba(255, 248, 238, .85);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--burgundy);
+      letter-spacing: 0;
+    }
+
+    .welcome h1 {
+      margin-top: 18px;
+      color: var(--cream);
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: .9;
+      text-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+    }
+
+    .script {
+      font-family: Caveat, cursive;
+      font-weight: 700;
+    }
+
+    .welcome .script {
+      display: block;
+      margin-top: 10px;
+      color: var(--blush);
+      font-size: clamp(2rem, 7vw, 4.2rem);
+      line-height: .9;
+    }
+
+    .welcome p {
+      max-width: 440px;
+      margin: 20px auto 0;
+      color: rgba(255, 248, 238, .84);
+      font-size: clamp(.98rem, 2.3vw, 1.12rem);
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-width: 116px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      color: var(--cream);
+      background: var(--burgundy);
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(49, 8, 20, .22);
+      transition: transform .25s var(--smooth), box-shadow .25s var(--smooth), background .25s var(--smooth);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(49, 8, 20, .28);
+    }
+
+    .btn.light {
+      color: var(--burgundy);
+      background: var(--cream);
+    }
+
+    .btn.gold {
+      color: #44290d;
+      background: var(--gold);
+    }
+
+    .wrong {
+      min-height: 24px;
+      margin-top: 14px;
+      color: var(--blush);
+      font-family: Caveat, cursive;
+      font-size: 1.35rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: .3s var(--smooth);
+    }
+
+    .wrong.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - clamp(22px, 5vw, 64px)));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+      gap: clamp(28px, 6vw, 70px);
+      align-items: center;
+      padding: clamp(34px, 8vw, 80px) 0;
+    }
+
+    .soft-label {
+      display: inline-flex;
+      margin-bottom: 16px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--wine);
+      background: rgba(255, 253, 248, .65);
+      border: 1px solid rgba(117, 26, 45, .12);
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(49, 8, 20, .08);
+    }
+
+    .hero h2 {
+      max-width: 650px;
+      font-size: clamp(3.4rem, 10vw, 8rem);
+      line-height: .87;
+    }
+
+    .hero .script-line {
+      display: block;
+      margin-top: 8px;
+      color: var(--berry);
+      font-family: Caveat, cursive;
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: .82;
+    }
+
+    .hero-text {
+      max-width: 560px;
+      margin: 22px 0 0;
+      color: var(--soft);
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      line-height: 1.72;
+    }
+
+    .memory-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: var(--wine);
+      background: rgba(255, 253, 248, .72);
+      border: 1px solid rgba(117, 26, 45, .1);
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: min(420px, 100%);
+      justify-self: center;
+      aspect-ratio: 9 / 16;
+      padding: 18px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(255, 253, 248, .92), rgba(248, 220, 225, .76));
+      border: 1px solid rgba(117, 26, 45, .12);
+      box-shadow: 0 35px 80px var(--shadow);
+      overflow: hidden;
+    }
+
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      width: 86px;
+      height: 6px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background: rgba(91, 16, 32, .28);
+    }
+
+    .mini-reel {
+      height: 100%;
+      border-radius: 24px;
+      padding: 28px 18px 18px;
+      background:
+        linear-gradient(180deg, rgba(91, 16, 32, .08), transparent 35%),
+        var(--cream);
+      display: grid;
+      align-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-reel::before,
+    .mini-reel::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(244, 190, 200, .6);
+      filter: blur(1px);
+    }
+
+    .mini-reel::before {
+      width: 120px;
+      height: 120px;
+      left: -35px;
+      top: 48px;
+    }
+
+    .mini-reel::after {
+      width: 155px;
+      height: 155px;
+      right: -60px;
+      bottom: -42px;
+    }
+
+    .envelope-scene {
+      width: min(300px, 82%);
+      height: 210px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      perspective: 1000px;
+      filter: drop-shadow(0 18px 24px rgba(91, 16, 32, .28));
+    }
+
+    .letter-peek {
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      bottom: 66px;
+      z-index: 1;
+      min-height: 126px;
+      padding: 18px;
+      text-align: left;
+      color: var(--ink);
+      border-radius: 4px;
+      background:
+        linear-gradient(rgba(216, 179, 99, .18) 1px, transparent 1px) 0 18px / 100% 27px,
+        #fffefa;
+      border: 1px solid rgba(91, 16, 32, .12);
+      transform: translateY(88px);
+      opacity: 0;
+      transition: transform .8s var(--smooth) .25s, opacity .35s ease .25s;
+    }
+
+    .letter-peek strong {
+      display: block;
+      color: var(--wine);
+      font-family: Caveat, cursive;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .letter-peek span {
+      display: block;
+      margin-top: 6px;
+      color: var(--soft);
+      font-size: .88rem;
+      line-height: 1.35;
+    }
+
+    .envelope {
+      position: absolute;
+      inset: auto 0 18px;
+      height: 144px;
+      z-index: 2;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #8b2034, var(--burgundy));
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(34deg, transparent 49.5%, rgba(255, 255, 255, .15) 50%, transparent 50.5%);
+    }
+
+    .envelope::after {
+      background: linear-gradient(-34deg, transparent 49.5%, rgba(0, 0, 0, .16) 50%, transparent 50.5%);
+    }
+
+    .flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 120px;
+      height: 94px;
+      z-index: 4;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      background: linear-gradient(180deg, #49101c, #8c2135);
+      transition: transform .85s var(--smooth);
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      bottom: 90px;
+      z-index: 6;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      color: #4a2e0e;
+      background: radial-gradient(circle at 36% 30%, #fff4bc 0 5px, transparent 6px), var(--gold);
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      box-shadow: inset 0 0 11px rgba(68, 41, 13, .34), 0 12px 20px rgba(49, 8, 20, .25);
+      transition: opacity .35s ease, transform .35s var(--smooth);
+    }
+
+    .seal::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(68, 41, 13, .48);
+      border-radius: 50%;
+    }
+
+    .envelope-scene.open .flap { transform: rotateX(180deg); }
+    .envelope-scene.open .seal { opacity: 0; transform: translateX(-50%) scale(.65); }
+    .envelope-scene.open .letter-peek { opacity: 1; transform: translateY(-26px); }
+
+    .tap-hint {
+      position: relative;
+      z-index: 2;
+      margin: 18px 0 0;
+      color: var(--wine);
+      font-family: Caveat, cursive;
+      font-size: 1.55rem;
+    }
+
+    .section {
+      padding: clamp(48px, 9vw, 100px) 0;
+      position: relative;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin: 0 auto clamp(22px, 5vw, 46px);
+      text-align: center;
+    }
+
+    .section-title .script {
+      color: var(--berry);
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: .95;
+    }
+
+    .section-title h2 {
+      margin-top: 4px;
+      font-size: clamp(2.3rem, 7vw, 5rem);
+      line-height: .92;
+    }
+
+    .section-title p {
+      max-width: 590px;
+      margin: 14px auto 0;
+      color: var(--soft);
+      font-size: clamp(.98rem, 2vw, 1.12rem);
+      line-height: 1.68;
+    }
+
+    .photo-collage {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr 1fr;
+      gap: clamp(12px, 2.5vw, 24px);
+      align-items: center;
+    }
+
+    .photo-card {
+      position: relative;
+      padding: clamp(9px, 1.7vw, 14px);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .96);
+      box-shadow: 0 22px 46px rgba(49, 8, 20, .16);
+      transform: rotate(var(--tilt));
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      width: 86px;
+      height: 25px;
+      border-radius: 3px;
+      transform: translateX(-50%) rotate(calc(var(--tilt) * -1));
+      background: rgba(255, 239, 194, .72);
+      border: 1px solid rgba(216, 179, 99, .2);
+      box-shadow: 0 6px 12px rgba(49, 8, 20, .08);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: var(--ratio);
+      object-fit: cover;
+      border-radius: 4px;
+      background: #ead6cf;
+    }
+
+    .photo-card.feature {
+      z-index: 2;
+      transform: rotate(var(--tilt)) translateY(-8px);
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(12px, 2.5vw, 22px);
+      margin-top: clamp(18px, 4vw, 34px);
+    }
+
+    .detail-note {
+      padding: 18px;
+      border-radius: 8px;
+      color: var(--wine);
+      background: rgba(255, 253, 248, .68);
+      border: 1px solid rgba(117, 26, 45, .1);
+      box-shadow: 0 16px 32px rgba(49, 8, 20, .08);
+    }
+
+    .detail-note strong {
+      display: block;
+      color: var(--burgundy);
+      font-family: Caveat, cursive;
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .detail-note span {
+      display: block;
+      margin-top: 6px;
+      color: var(--soft);
+      font-size: .93rem;
+      line-height: 1.45;
+    }
+
+    .letter-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      gap: clamp(24px, 5vw, 56px);
+      align-items: center;
+    }
+
+    .letter-side {
+      position: relative;
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+    }
+
+    .sticker {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      color: var(--cream);
+      background: var(--wine);
+      box-shadow: 0 16px 30px rgba(49, 8, 20, .2);
+      font-family: Caveat, cursive;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .sticker.round {
+      top: 20px;
+      left: 12%;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      transform: rotate(-10deg);
+    }
+
+    .sticker.ribbon {
+      right: 8%;
+      bottom: 32px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      transform: rotate(7deg);
+      background: var(--gold);
+      color: #4a2e0e;
+    }
+
+    .quote-card {
+      width: min(330px, 84vw);
+      padding: 34px 28px;
+      border-radius: 8px;
+      color: var(--burgundy);
+      background: rgba(255, 253, 248, .86);
+      border: 1px solid rgba(117, 26, 45, .12);
+      box-shadow: 0 26px 58px rgba(49, 8, 20, .16);
+      transform: rotate(-2deg);
+    }
+
+    .quote-card p {
+      margin: 0;
+      font-family: Caveat, cursive;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.05;
+    }
+
+    .letter-card {
+      position: relative;
+      padding: clamp(24px, 5vw, 46px);
+      border-radius: 10px;
+      background:
+        linear-gradient(90deg, transparent 31px, rgba(117, 26, 45, .14) 32px, transparent 33px),
+        linear-gradient(rgba(216, 179, 99, .16) 1px, transparent 1px) 0 23px / 100% 32px,
+        rgba(255, 253, 248, .95);
+      border: 1px solid rgba(117, 26, 45, .12);
+      box-shadow: 0 28px 70px rgba(49, 8, 20, .15);
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      right: 34px;
+      width: 112px;
+      height: 28px;
+      border-radius: 4px;
+      transform: rotate(3deg);
+      background: rgba(255, 239, 194, .72);
+      border: 1px solid rgba(216, 179, 99, .2);
+    }
+
+    .letter-card .tiny {
+      margin: 0 0 18px;
+      color: var(--berry);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .letter-card p {
+      margin: 0 0 15px;
+      color: #43292e;
+      font-size: clamp(.98rem, 1.8vw, 1.08rem);
+      line-height: 1.76;
+    }
+
+    .letter-card .heart-line {
+      color: var(--burgundy);
+      font-weight: 800;
+    }
+
+    .poem-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(24px, 5vw, 56px);
+      align-items: center;
+    }
+
+    .poem-intro {
+      padding: clamp(22px, 4vw, 34px);
+      border-radius: 12px;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(244, 190, 200, .28), transparent 12rem),
+        linear-gradient(145deg, #3f0a16, var(--burgundy) 58%, #7c1d32);
+      box-shadow: 0 28px 70px rgba(49, 8, 20, .18);
+      transform: rotate(-1.4deg);
+    }
+
+    .poem-intro .script {
+      display: block;
+      color: var(--blush);
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: .9;
+    }
+
+    .poem-intro h2 {
+      margin-top: 10px;
+      color: var(--cream);
+      font-size: clamp(2.2rem, 6vw, 4.7rem);
+      line-height: .9;
+    }
+
+    .poem-intro p {
+      margin: 16px 0 0;
+      color: rgba(255, 248, 238, .84);
+      font-size: clamp(.98rem, 2vw, 1.08rem);
+      line-height: 1.65;
+    }
+
+    .poem-card {
+      position: relative;
+      padding: clamp(24px, 5vw, 46px);
+      border-radius: 10px;
+      background: rgba(255, 253, 248, .95);
+      border: 1px solid rgba(117, 26, 45, .12);
+      box-shadow: 0 28px 70px rgba(49, 8, 20, .15);
+    }
+
+    .poem-card::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 38px;
+      width: 118px;
+      height: 28px;
+      border-radius: 4px;
+      transform: rotate(-3deg);
+      background: rgba(255, 239, 194, .72);
+      border: 1px solid rgba(216, 179, 99, .2);
+    }
+
+    .poem-card .tiny {
+      margin: 0 0 18px;
+      color: var(--berry);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .poem-card p {
+      margin: 0 0 18px;
+      color: #43292e;
+      font-family: Caveat, cursive;
+      font-size: clamp(1.28rem, 2.6vw, 1.72rem);
+      line-height: 1.22;
+    }
+
+    .poem-card .closing {
+      color: var(--burgundy);
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 700;
+    }
+
+    .cake-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 410px);
+      gap: clamp(24px, 5vw, 56px);
+      align-items: center;
+      padding: clamp(24px, 5vw, 44px);
+      border-radius: 12px;
+      background: rgba(255, 253, 248, .72);
+      border: 1px solid rgba(117, 26, 45, .1);
+      box-shadow: 0 26px 62px rgba(49, 8, 20, .12);
+    }
+
+    .cake-copy h2 {
+      font-size: clamp(2.3rem, 6vw, 4.6rem);
+      line-height: .94;
+    }
+
+    .cake-copy p {
+      margin: 16px 0 0;
+      color: var(--soft);
+      font-size: clamp(.98rem, 2vw, 1.12rem);
+      line-height: 1.65;
+    }
+
+    .cake-zone {
+      width: min(360px, 100%);
+      height: 310px;
+      position: relative;
+      justify-self: center;
+      overflow: hidden;
+    }
+
+    .cake-part {
+      position: absolute;
+      left: 50%;
+      opacity: 0;
+      transform: translate(-50%, -92px);
+      transition: transform .74s var(--bounce), opacity .32s ease;
+      filter: drop-shadow(0 12px 12px rgba(49, 8, 20, .18));
+    }
+
+    .cake-zone.build .cake-part {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .base {
+      bottom: 18px;
+      width: 260px;
+      height: 72px;
+      border-radius: 16px 16px 22px 22px;
+      background: linear-gradient(#f5b8c2, #d98596);
+      border-bottom: 10px solid #a94c60;
+    }
+
+    .middle {
+      bottom: 88px;
+      width: 210px;
+      height: 62px;
+      border-radius: 14px;
+      background: linear-gradient(#fff7ef, #ead3b9);
+      border-bottom: 8px solid #d0ad7e;
+      transition-delay: .24s;
+    }
+
+    .top {
+      bottom: 148px;
+      width: 154px;
+      height: 54px;
+      border-radius: 14px 14px 10px 10px;
+      background: linear-gradient(#f5b8c2, #c8677b);
+      border-bottom: 7px solid #a94c60;
+      transition-delay: .48s;
+    }
+
+    .frosting {
+      bottom: 196px;
+      width: 174px;
+      height: 25px;
+      border-radius: 999px;
+      background: #fffefa;
+      transition-delay: .72s;
+    }
+
+    .frosting::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 14px;
+      width: 18px;
+      height: 22px;
+      border-radius: 0 0 16px 16px;
+      background: #fffefa;
+      box-shadow: 36px 0 #fffefa, 72px 0 #fffefa, 108px 0 #fffefa;
+    }
+
+    .candle {
+      bottom: 219px;
+      width: 18px;
+      height: 56px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(45deg, #fff 0 7px, var(--wine) 7px 14px);
+      transition-delay: .96s;
+    }
+
+    .flame {
+      bottom: 272px;
+      width: 24px;
+      height: 34px;
+      border-radius: 50% 50% 48% 48%;
+      background: radial-gradient(circle at 50% 68%, #fff3a4 0 22%, #ffbd45 23% 55%, #ef6b2e 56% 100%);
+      transform-origin: bottom center;
+      transition-delay: 1.16s;
+      animation: flicker .95s ease-in-out infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { scale: .92 1; filter: drop-shadow(0 0 9px rgba(255, 189, 69, .55)); }
+      to { scale: 1.08 .95; filter: drop-shadow(0 0 17px rgba(255, 189, 69, .85)); }
+    }
+
+    .final {
+      min-height: 88dvh;
+      display: grid;
+      align-items: center;
+      padding-bottom: clamp(64px, 10vw, 110px);
+    }
+
+    .final-card {
+      display: grid;
+      grid-template-columns: minmax(230px, 360px) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 56px);
+      align-items: center;
+      padding: clamp(24px, 5vw, 46px);
+      border-radius: 12px;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 16% 18%, rgba(244, 190, 200, .2), transparent 16rem),
+        linear-gradient(145deg, #3f0a16, var(--burgundy) 55%, #7c1d32);
+      box-shadow: 0 34px 84px rgba(49, 8, 20, .28);
+    }
+
+    .final-polaroid {
+      position: relative;
+      padding: 12px 12px 44px;
+      border-radius: 8px;
+      background: var(--cream);
+      transform: rotate(-2deg);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, .2);
+    }
+
+    .final-polaroid::after {
+      content: "always make dua for you";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 9px;
+      color: var(--wine);
+      font-family: Caveat, cursive;
+      font-size: 1.35rem;
+      text-align: center;
+    }
+
+    .final-polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #ead6cf;
+    }
+
+    .final h2 {
+      color: var(--cream);
+      font-size: clamp(2.5rem, 7vw, 5.8rem);
+      line-height: .9;
+    }
+
+    .final .script {
+      display: block;
+      color: var(--blush);
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: .9;
+      margin-top: 8px;
+    }
+
+    .final p {
+      max-width: 610px;
+      margin: 18px 0 0;
+      color: rgba(255, 248, 238, .86);
+      font-size: clamp(1rem, 2vw, 1.14rem);
+      line-height: 1.72;
+    }
+
+    .signature {
+      margin-top: 20px;
+      color: var(--blush);
+      font-family: Caveat, cursive;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s var(--smooth), transform .75s var(--smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .missing img { display: none; }
+
+    .fallback {
+      display: none;
+      min-height: 220px;
+      place-items: center;
+      padding: 18px;
+      color: var(--soft);
+      text-align: center;
+      background: #f4e6df;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .missing .fallback { display: grid; }
+
+    @media (max-width: 880px) {
+      .hero,
+      .letter-wrap,
+      .poem-wrap,
+      .cake-panel,
+      .final-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 56px;
+      }
+
+      .phone-frame {
+        max-width: 360px;
+      }
+
+      .letter-side {
+        min-height: 270px;
+      }
+
+      .sticker.round {
+        left: 3%;
+        top: 0;
+      }
+
+      .sticker.ribbon {
+        right: 4%;
+        bottom: 0;
+      }
+    }
+
+    @media (max-width: 660px) {
+      .page {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .welcome-card {
+        padding-bottom: 28px;
+      }
+
+      .photo-collage {
+        grid-template-columns: 1fr;
+        width: min(330px, 100%);
+        margin: 0 auto;
+      }
+
+      .photo-card,
+      .photo-card.feature {
+        transform: rotate(var(--tilt));
+      }
+
+      .detail-row {
+        grid-template-columns: 1fr;
+      }
+
+      .letter-card {
+        padding-left: 28px;
+      }
+
+      .cake-panel {
+        padding: 22px 16px 26px;
+      }
+
+      .cake-zone {
+        height: 292px;
+        scale: .84;
+        transform-origin: top center;
+        margin-bottom: -36px;
+      }
+
+      .final-card {
+        padding: 22px 16px 30px;
+      }
+
+      .final-polaroid {
+        width: min(280px, 100%);
+        justify-self: center;
+      }
+
+      .btn {
+        min-width: 104px;
+        padding: 11px 16px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .phone-frame {
+        padding: 12px;
+        border-radius: 28px;
+      }
+
+      .envelope-scene {
+        width: 92%;
+        height: 200px;
+      }
+
+      .cake-zone {
+        scale: .76;
+        margin-bottom: -58px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="welcome" id="welcome">
+    <div class="welcome-card">
+      <span class="sparkle"></span>
+      <div class="eyebrow">Maheen aka your jaanu made this</div>
+      <h1>For Ms. Sidra <span class="script">happy birthday</span></h1>
+      <p>A tiny birthday reel in webpage form. Cute, dramatic, yours, and made with actual feelings. as i said distance aint killing any love of mine for u...ok i lied maybe i miss u alot</p>
+      <div class="actions">
+        <button class="btn gold" id="startBtn">Open it</button>
+        <button class="btn light" id="noBtn">Not yet</button>
+      </div>
+      <div class="wrong" id="wrongText">maam jeee there is no not yet today...CLICK YES</div>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="hero" id="top">
+      <div class="hero-copy reveal">
+        <div class="soft-label">birthday scrapbook</div>
+        <h2>For Ms. Sidra <span class="script-line">from Maheen</span></h2>
+        <p class="hero-text">This is not an archive anymore. It is just a soft little place for the memories, the jokes, the Gate 7 walks, and the teacher who made school feel safer.</p>
+        <div class="memory-chips" aria-label="Memory details">
+          <span class="chip">computer lab ke bahir</span>
+          <span class="chip">Gate 7 walks</span>
+          <span class="chip">Grade 6 and 7</span>
+          <span class="chip">Radiyah too...she is a cutie</span>
+        </div>
+      </div>
+
+      <div class="phone-frame reveal">
+        <div class="mini-reel">
+          <div class="envelope-scene" id="envelope" role="button" tabindex="0" aria-label="Open the birthday envelope">
+            <div class="letter-peek">
+              <strong>Dear Ms. Sidra,</strong>
+              <span>I kept the real words for the part that matters.</span>
+            </div>
+            <div class="flap"></div>
+            <div class="envelope"></div>
+            <div class="seal">SQ</div>
+          </div>
+          <p class="tap-hint">tap the seal</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="memories">
+      <div class="section-title reveal">
+        <div class="script">little pieces of days</div>
+        <h2>Memories that stayed</h2>
+        <p> No archive labels. Just photos that feel like tiny parts of a year I will remember.</p>
+      </div>
+
+      <div class="photo-collage reveal">
+        <div class="photo-card" style="--tilt:-2.8deg; --ratio: 4 / 5;">
+          <img src="WhatsApp Image 2026-05-02 at 12.14.14 AM.jpeg" alt="School memory with Ms. Sidra" onerror="markMissing(this)">
+          <div class="fallback">Photo missing</div>
+        </div>
+        <div class="photo-card feature" style="--tilt:1.4deg; --ratio: 4 / 5.3;">
+          <img src="WhatsApp Image 2026-05-02 at 12.15.43 AM.jpeg" alt="End of year memory" onerror="markMissing(this)">
+          <div class="fallback">Photo missing</div>
+        </div>
+        <div class="photo-card" style="--tilt:2.5deg; --ratio: 4 / 5;">
+          <img src="WhatsApp Image 2026-05-02 at 12.15.45 AM.jpeg" alt="Class memory" onerror="markMissing(this)">
+          <div class="fallback">Photo missing</div>
+        </div>
+      </div>
+
+      <div class="detail-row reveal">
+        <div class="detail-note">
+          <strong>the little talks</strong>
+          <span>The ones that looked normal from outside but meant so much.</span>
+        </div>
+        <div class="detail-note">
+          <strong>the calm feeling</strong>
+          <span>When school was too much and somehow you made it feel okay just by seeing ur face!.</span>
+        </div>
+        <div class="detail-note">
+          <strong>the jokes</strong>
+          <span>Because even the savage comments were comforting in their own way.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="letter-wrap">
+        <div class="letter-side reveal">
+          <div class="sticker round">seen</div>
+          <div class="quote-card">
+            <p>You made school feel softer without even trying.LUCKY AND COOL</p>
+          </div>
+          <div class="sticker ribbon">duas always</div>
+        </div>
+
+        <article class="letter-card reveal" id="letterText">
+          <p class="tiny">From Maheen Faisal, Grade 7, PISJ-ES</p>
+          <p>Dear Ms. Sidra Qamar,</p>
+          <p>I don't think birthdays are supposed to make the birthday person cry... but if they are, then I'm probably about to do a fantastic job. (Sorry in advance 🙄🤍).</p>
+          <p>Happy Birthday to the teacher who became my safe place before I even knew how much I needed one. You made the computer lab feel less scary, school feel less heavy, and Grade 7 feel like something I could actually survive. It’s funny because you were my teacher back in Grade 6, and even though you stayed right along with me through Grade 7 without actually being my teacher anymore, just having you there in the background changed everything for me.</p>
+          <p>Thank you for every time you listened when I was being completely random, every time you made us laugh after we were stressed, and every time your savage comments somehow made everything feel normal again. I do not think you realize how much it means when a student feels seen by a teacher. You made me feel seen, cared for, and remembered. That is something I will carry with me for a very long time. Those Gate 7 walks, the computer lab chaos, the tiny talks, the jokes, even the moments that looked normal from the outside—they became my absolute favorite memories because you were in them.</p>
+          <p class="heart-line">You know, people always say that "everything happens for a reason." I’ve come to absolutely hate that phrase. It feels like such a cruel thing to say to those who are trampled by trauma or grieving. The wounded don't need lectures or lessons; they need love, empathy, and a helping hand. And that is exactly what I got from you when we first met. You didn't lecture me or treat me like a project; you just gave me a place to heal.</p>
+          <p>Maybe you don't even realize it because, come on, we meet a lot in school, right? At least three times a day for a small while. But did you know that every single time I see you walking or while talking to you, my heart does a little "!" and my eyes wide open? It’s because you're not just something ordinary to me. Honestly, if we were two sunflowers, I’d rather face you than the sun.</p>
+          <p>In fact, you’ve become my "nothing." Whenever people see me completely lost in my thoughts and ask me, "What are you thinking about?" I just smile and reply... “NOTHING.” But it's always you. I think we need to have a serious conversation about your habit of randomly appearing in my thoughts, though. It’s getting excessive and, frankly, I don't remember giving you permission. Oh... my bad, Ma'am! But seriously, I love you in a way that would worry a therapist and thrill a poet, if you get what I mean.</p>
+          <p>It makes me think of Allama Iqbal’s beautiful words:</p>
+          <p class="heart-line">نہیں ہے نااُمید اقبال اپنی کِشتِ ویراں سے،<br>ذرا نم ہو تو یہ مٹی بہت زرخیز ہے ساقی۔</p>
+          <p>Do not lose hope in barren fields; with just a little rain, even dry soil can become immensely fertile.</p>
+          <p>To me, the hidden meaning behind this poem will always be you. A person believed in my potential even when I didn't, and you were the rain that made my dry soil fertile again.</p>
+          <p>But because I can't see you as much right now, I have to confess that I am so homesick for those eyes that once looked at me like I was the only one in the room. Also, did I ever tell you that the color brown and brown things are just so amazing? Like warm coffee... and someone's pretty wide eyes... wonder who?! Ugh...</p>
+          <p>You were in my dream again. And the annoying part is, we weren't doing anything extraordinary. We were just talking. Laughing. Existing like nothing had ever changed. For a few hours, my heart completely forgot reality. Then I woke up. And it took me a second to remember that some places are only reachable in dreams now. I hate that my subconscious still knows exactly where to find you, even when I've spent all day trying so hard not to look for you.</p>
+          <p>I just hope you miss me when you realize that sometimes, a person only argues just to stay close to you, just the way I did and still do. And honestly, not going to lie, your face is so UUUHHHHGHHGHGGG and your hair is so MMMMMMMMMMMMMMMMMMMMMMM! Your smile is so UHHHHHH and everything about you is just so AAAAAAAAHHHHHHHHHHHHHHHHH! Also, just so you know, sugar dissolves in water, so please don't walk in the rain... I might lose you, and I am definitely not ready for that.</p>
+          <p>It is especially hard now that things are shifting. Since I am in the morning shift and you are in the evening shift, we won't meet a lot anymore. We’ll only get to see each other for a tiny bit at my hometime, which is right when you enter the school. Because of that, I just hope I don't get replaced easily by someone else. I hope nothing changes between us, and that you'll always care for me like a daughter and won't forget me—even if you kind of have right now in the summer holidays 🙄.</p>
+          <p>You are not just a teacher to me. You are truly one of the most important people I will always, always make dua for, because your happiness matters so deeply to me. I pray that Allah always protects your heart from any kind of sadness, shields your beautiful smile from ever fading, and grants you absolute peace in every single thing you do. May He bless you with a life full of health, endless barakah, and answers to all the silent prayers you carry in your heart. I pray that you are always surrounded by the same pure love, kindness, and warmth that you give so selflessly to everyone else, and that any heavy days are replaced by total comfort and joy. You deserve the entire world and more, and I will keep asking Allah to grant you exactly that, every single day. And yes, Radiyah is basically my sister now, so all of these duas are coming straight from family.</p>
+          <p>So, here is a real, true, from-the-bottom-of-my-heart Happy Birthday. I hope today brings you so much laughter, cake, and genuine peace. I hope you get celebrated exactly the way you deserve to be, and that you take a moment to realize just how incredibly loved you are. MashAllah, you are genuinely one of a kind, my absolute comfort person, and nothing will ever change that.</p>
+          <p class="heart-line">Happy Birthday, Ms. Sidra! 🎉🎂🤍</p>
+          <p>With all my love and duas,</p>
+          <p class="heart-line">Maheen</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="poem">
+      <div class="poem-wrap">
+        <div class="poem-intro reveal">
+          <span class="script">a prayer in poem form</span>
+          <h2>For the soul that blooms</h2>
+          <p>A small birthday poem for every quiet kindness, every soft moment, and every piece of light you left behind without even realizing.</p>
+        </div>
+
+        <article class="poem-card reveal">
+          <p class="tiny">A Prayer Disguised as a Birthday Poem</p>
+          <p>Some souls are gentle without trying,<br>Like rain that never asks the flowers<br>If they needed saving.</p>
+          <p>Some hearts carry light so quietly<br>That the world forgets to thank them<br>For making dark places easier to walk through.</p>
+          <p>May Allah write peace into every tomorrow you wake up to,<br>And place joy in your life so naturally<br>That even ordinary days begin to feel like celebrations.</p>
+          <p>May every kindness you've ever given<br>Return to you in ways too beautiful to count.</p>
+          <p>May every tear you never spoke about<br>Be replaced with laughter you never saw coming.</p>
+          <p>May the doors meant for you<br>Open with ease,<br>And the ones never written for you<br>Close with mercy.</p>
+          <p>May your heart always remain soft,<br>Your smile always remain sincere,<br>And your faith always find strength<br>Even on the hardest days.</p>
+          <p>And if life ever becomes heavy,<br>May Allah remind you<br>That the people whose lives you've touched<br>Still carry pieces of your kindness with them.</p>
+          <p>Some people leave footprints.</p>
+          <p>The rare ones leave gardens.</p>
+          <p class="closing">Happy Birthday.</p>
+          <p class="closing">May Allah keep letting you bloom. 🤍</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="cake">
+      <div class="cake-panel reveal">
+        <div class="cake-copy">
+          <div class="soft-label">tiny birthday moment</div>
+          <h2>Cake, flowers, and one more wish</h2>
+          <p>For the teacher whose kindness stayed even after the bell rang. May Allah fill your year with peace, happiness, people who appreciate you, and days that feel lighter on your heart. may allah grant u long life...easiness and make u stuck with me forever AMEEN</p>
+          <div class="actions">
+            <button class="btn gold" id="buildCake">Build the cake</button>
+            <button class="btn light" id="resetCake">Again</button>
+          </div>
+        </div>
+
+        <div class="cake-zone" id="cakeZone" aria-label="Animated birthday cake">
+          <div class="cake-part flame"></div>
+          <div class="cake-part candle"></div>
+          <div class="cake-part frosting"></div>
+          <div class="cake-part top"></div>
+          <div class="cake-part middle"></div>
+          <div class="cake-part base"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="final">
+      <div class="final-card reveal">
+        <div class="final-polaroid">
+          <img src="WhatsApp Image 2026-05-02 at 12.15.48 AM.jpeg" alt="Ms. Sidra smiling" onerror="markMissing(this)">
+          <div class="fallback">Photo missing</div>
+        </div>
+
+        <div>
+          <h2>MashAllah <span class="script">that smile</span></h2>
+          <p>This final part is for the smile that made the school and life feel less like a burdden and more like a place where I could breathe.</p>
+          <p>Maheen Faisal is saying this from the heart: your kindness changed the way school felt for me. May Allah always protect your smile, your peace, and the beautiful heart behind both.</p>
+          <div class="signature">Happy Birthday, Ms. Sidra</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const welcome = document.getElementById("welcome");
+    const startBtn = document.getElementById("startBtn");
+    const noBtn = document.getElementById("noBtn");
+    const wrongText = document.getElementById("wrongText");
+    const envelope = document.getElementById("envelope");
+    const cakeZone = document.getElementById("cakeZone");
+    const buildCake = document.getElementById("buildCake");
+    const resetCake = document.getElementById("resetCake");
+
+    function startPage() {
+      welcome.classList.add("hide");
+      setTimeout(() => document.getElementById("top").scrollIntoView({ behavior: "smooth" }), 120);
+    }
+
+    startBtn.addEventListener("click", startPage);
+
+    noBtn.addEventListener("click", () => {
+      wrongText.classList.add("show");
+      noBtn.animate([
+        { transform: "translateX(0)" },
+        { transform: "translateX(-10px)" },
+        { transform: "translateX(10px)" },
+        { transform: "translateX(0)" }
+      ], { duration: 340, easing: "cubic-bezier(.2,.9,.22,1)" });
+    });
+
+    function openEnvelope() {
+      if (envelope.classList.contains("open")) return;
+      envelope.classList.add("open");
+      setTimeout(() => document.getElementById("memories").scrollIntoView({ behavior: "smooth" }), 950);
+    }
+
+    envelope.addEventListener("click", openEnvelope);
+    envelope.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") openEnvelope();
+    });
+
+    function assembleCake() {
+      cakeZone.classList.remove("build");
+      setTimeout(() => cakeZone.classList.add("build"), 80);
+    }
+
+    buildCake.addEventListener("click", assembleCake);
+    resetCake.addEventListener("click", assembleCake);
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: .16 });
+
+    document.querySelectorAll(".reveal").forEach(item => revealObserver.observe(item));
+
+    const cakeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) assembleCake();
+      });
+    }, { threshold: .45 });
+
+    cakeObserver.observe(cakeZone);
+
+    function markMissing(img) {
+      img.closest(".photo-card, .final-polaroid").classList.add("missing");
+    }
+  </script>
+</body>
+</html>
